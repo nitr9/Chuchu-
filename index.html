@@ -21,20 +21,32 @@ a{display:inline-block;margin-top:18px;color:#ffd5df}
 @keyframes latido{0%,100%{transform:scale(1)}30%{transform:scale(1.18)}}
 @keyframes subir{to{transform:translateY(-115vh) rotate(25deg)}}
 @media (prefers-reduced-motion:reduce){.corazon,.flota{animation:none}.flota{display:none}}
+.tapa{position:fixed;inset:0;z-index:2;border:0;cursor:pointer;color:#fff;font:italic bold 2rem Georgia,serif;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+ background:radial-gradient(circle at 50% 35%,#e0456b,#7a0f33 60%,#2b0414)}
+.tapa span{font-size:96px;animation:latido 1.3s ease-in-out infinite}
 </style>
 </head>
 <body>
+<button class="tapa" id="tapa"><span>❤️</span>Tocá acá, Chuchu</button>
 <main>
  <div class="corazon">❤️</div>
  <h1>Te amo Chuchu</h1>
- <p>Dale play, esta canción es para vos</p>
- <div class="video">
-  <iframe src="https://www.youtube.com/embed/d0m0d3uViyE?playsinline=1&rel=0" title="Tus ojos - Los Cafres"
-   allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
- </div>
+ <p>Esta canción es para vos</p>
+ <div class="video" id="video"></div>
  <a href="https://www.youtube.com/watch?v=d0m0d3uViyE">Si no carga, abrila en YouTube</a>
 </main>
 <script>
+document.getElementById('tapa').addEventListener('click',function(){
+ const f=document.createElement('iframe');
+ f.title='Tus ojos - Los Cafres';
+ f.allow='autoplay; encrypted-media; picture-in-picture';
+ f.allowFullscreen=true;
+ f.referrerPolicy='strict-origin-when-cross-origin';
+ f.src='https://www.youtube.com/embed/d0m0d3uViyE?autoplay=1&playsinline=1&rel=0';
+ document.getElementById('video').appendChild(f);
+ this.remove();
+});
 for(let i=0;i<16;i++){const c=document.createElement('span');c.className='flota';c.textContent='♥';
  c.style.cssText=`left:${Math.random()*100}vw;font-size:${14+Math.random()*26}px;animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*12}s`;
  document.body.appendChild(c);}
